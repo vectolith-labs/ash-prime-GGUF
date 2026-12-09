@@ -36,4 +36,8 @@ llama-server -m Ash-Prime-8B-Q4_K_M.gguf --port 8080
 
 ## License
 
-Apache 2.0. Base model weights carry Qwen's Apache 2.0 license.
+Apache License 2.0. Weights and conversions in this repository:
+Copyright 2026 Vectolith.
+
+Base model Qwen/Qwen3-8B is Copyright Alibaba Group Holding Limited and licensed under the
+Apache License, Version 2.0. See NOTICE.md for the attribution and the statement of changes.
