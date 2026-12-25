@@ -1,6 +1,6 @@
 # Ash Prime 8B — GGUF
 
-GGUF builds of ASH PRIME v0.1.0 (Qwen3-8B + rank-16 LoRA merged).
+GGUF builds of ASH PRIME (Qwen3-8B + rank-16 LoRA merged).
 
 - Quants (f16, Q8_0, Q6_K, Q5_K_M, Q4_K_M): https://huggingface.co/vectolith/ash-prime-GGUF
 - Model and adapter: https://huggingface.co/vectolith/ash-prime
