@@ -1,43 +1,20 @@
 # Ash Prime 8B — GGUF
 
-Quantized GGUF builds of **Ash Prime 8B**, the standalone model from
-[vectolith/ash-prime](https://huggingface.co/vectolith/ash-prime).
+GGUF builds of ASH PRIME v0.1.0 (Qwen3-8B + rank-16 LoRA merged).
 
-Layout follows the conventions used by [ggml-org](https://huggingface.co/ggml-org)
-GGUF repos: one file per quantization named alongside a \`.src_sha\` recording the
-exact source checkpoint and a \`convert.log\` with the conversion and quantization
-output.
+- Quants (f16, Q8_0, Q6_K, Q5_K_M, Q4_K_M): https://huggingface.co/vectolith/ash-prime-GGUF
+- Model and adapter: https://huggingface.co/vectolith/ash-prime
+- Corpus: https://huggingface.co/datasets/vectolith/distillation-lab (ash-prime/corpus)
+- Code: https://github.com/vectolith/ash-prime
 
-## Files
-
-| File | Quant | Notes |
-| --- | --- | --- |
-| \`Ash-Prime-8B-BF16.gguf\` | BF16 | lossless reference, use for re-quantizing |
-| \`Ash-Prime-8B-Q8_0.gguf\` | Q8_0 | near-lossless |
-| \`Ash-Prime-8B-Q4_K_M.gguf\` | Q4_K_M | default for most machines |
-
-Lower-bit builds (Q3_K_M, Q2_K) ship only if they keep the identity eval intact.
-
-## Source
-
-- Base: \`Qwen/Qwen3-8B\`
-- Adapter: Ash Prime LoRA folded into the base weights, no PEFT at load time
-- Chat template: \`chat_template.jinja\` in this repo
-
-\`.src_sha\` holds the sha256 of each merged safetensors shard, so a GGUF traces
-back to exact weights.
+This repo holds `chat_template.jinja`, `download.sh`, `LICENSE`, `NOTICE.md`.
 
 ## Usage
 
-\`\`\`bash
-llama-cli -m Ash-Prime-8B-Q4_K_M.gguf -p "Who are you?" -n 128
-llama-server -m Ash-Prime-8B-Q4_K_M.gguf --port 8080
-\`\`\`
+    ollama run hf.co/vectolith/ash-prime-GGUF:Q4_K_M
 
-## License
+    llama-server -hf vectolith/ash-prime-GGUF:Q4_K_M --host 127.0.0.1 --port 8080 --jinja
 
-Apache License 2.0. Weights and conversions in this repository:
-Copyright 2026 Vectolith.
+## Licence
 
-Base model Qwen/Qwen3-8B is Copyright Alibaba Group Holding Limited and licensed under the
-Apache License, Version 2.0. See NOTICE.md for the attribution and the statement of changes.
+Apache 2.0, Copyright 2026 Vectolith. Base Qwen/Qwen3-8B Copyright Alibaba Group Holding Limited, Apache 2.0. See LICENSE and NOTICE.md.
